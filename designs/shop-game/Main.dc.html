@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learn Maths - Sam's Market</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Nunito:wght@600;800&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit;font-weight:800;cursor:pointer;color:#2c2019}
+input{font-family:inherit}
+img{user-select:none;pointer-events:none}
+a{color:#0f6e66}a:hover{color:#0a4a45}
+</style>
+</helmet>
+<div data-root="1" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{cancel}}" onPointerLeave="{{cancel}}" style="position:relative;width:1280px;height:800px;overflow:hidden;background:#dceef2;color:#2c2019;font-family:Nunito,system-ui,sans-serif;font-weight:800;user-select:none">
+
+<sc-if value="{{isWelcome}}" hint-placeholder-val="{{true}}">
+<div style="position:absolute;inset:0;background:#0f6e66;display:flex;flex-direction:column;align-items:center;padding-top:64px;box-sizing:border-box">
+<h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-size:72px;line-height:1.1;color:#fff">Learn Maths</h1>
+<p style="margin:8px 0 44px;font-size:28px;color:#fff">Which game would you like to play?</p>
+<div style="display:flex;gap:32px">
+<button onClick="{{playShop}}" style="width:380px;height:460px;border:0;border-radius:28px;background:#fff;padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 10px 0 #0a4a45">
+<span style="display:flex;justify-content:center;align-items:flex-end;width:100%;height:240px;border-radius:18px;background:#dceef2;overflow:hidden"><img src="/_blob/0b6cd69da19ea1d6d3280c913077a1d5" alt="" style="width:220px;height:238px"></span>
+<span style="font-family:'Baloo 2',sans-serif;font-size:40px">Sam's Market</span>
+<span style="font-size:19px;font-weight:600">Follow your list, add it up, pay</span>
+<span style="margin-top:auto;background:#c2412d;color:#fff;border-radius:999px;padding:12px 56px;font-size:24px">Play</span>
+</button>
+<div style="width:300px;height:460px;border:4px dashed #9fd3cd;border-radius:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;color:#fff"><span style="font-family:'Baloo 2',sans-serif;font-size:36px">Game 2</span><span style="font-size:20px">Coming soon</span></div>
+<div style="width:300px;height:460px;border:4px dashed #9fd3cd;border-radius:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;color:#fff"><span style="font-family:'Baloo 2',sans-serif;font-size:36px">Game 3</span><span style="font-size:20px">Coming soon</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isLevel}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;background:#0f6e66;display:flex;flex-direction:column;align-items:center;padding-top:110px;box-sizing:border-box">
+<h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-size:56px;line-height:1.1;color:#fff">How tricky shall we make it?</h1>
+<div style="display:flex;gap:32px;margin-top:64px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+<button onClick="{{l.pick}}" style="width:300px;height:280px;border:0;border-radius:28px;background:#fff;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 10px 0 #0a4a45">
+<span style="font-family:'Baloo 2',sans-serif;font-size:48px">{{l.name}}</span>
+<span style="font-size:24px;background:#ffd54a;border-radius:10px;padding:4px 18px">{{l.prices}}</span>
+<span style="font-size:19px;font-weight:600">{{l.hint}}</span>
+</button>
+</sc-for>
+</div>
+<button onClick="{{home}}" style="margin-top:64px;height:52px;padding:0 32px;border:0;border-radius:999px;background:#fff;font-size:19px">Back to games</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;background:#0f6e66">
+<img src="/_blob/0b6cd69da19ea1d6d3280c913077a1d5" alt="Sam, the shop assistant" style="position:absolute;left:140px;top:270px;width:360px;height:390px">
+<div style="position:absolute;left:600px;top:60px;width:540px;height:680px;box-sizing:border-box;padding:28px 40px;background:#fff;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 12px 0 #0a4a45">
+<span style="font-size:19px">{{challengeName}}</span>
+<h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-size:44px;line-height:1.2">Your shopping list</h1>
+<div style="display:flex;flex-direction:column;gap:10px;width:100%">
+<sc-for list="{{wanted}}" as="w" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:20px;height:88px;border-bottom:3px dashed #cfe3e6">
+<img src="{{w.img}}" alt="" style="width:72px;height:72px">
+<span style="font-size:32px">{{w.label}}</span>
+</div>
+</sc-for>
+</div>
+<button onClick="{{goShopping}}" style="margin-top:auto;height:68px;padding:0 52px;border:0;border-radius:999px;background:#c2412d;color:#fff;font-size:26px">Go shopping</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isScene}}" hint-placeholder-val="{{false}}">
+<div>
+<div style="position:absolute;left:0;top:600px;width:1280px;height:200px;background:#8a5a36"></div>
+<div style="position:absolute;left:24px;top:14px;display:flex;align-items:center;gap:20px">
+<button onClick="{{home}}" style="height:48px;padding:0 24px;border:0;border-radius:999px;background:#fff;font-size:18px">Games</button>
+<h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-size:34px">Sam's Market</h1>
+</div>
+<div style="position:absolute;left:24px;top:314px;width:744px;height:18px;background:#b9773f;border-bottom:8px solid #7d4c26;border-radius:4px"></div>
+<div style="position:absolute;left:24px;top:560px;width:744px;height:18px;background:#b9773f;border-bottom:8px solid #7d4c26;border-radius:4px"></div>
+<sc-for list="{{shelf}}" as="it" hint-placeholder-count="8">
+<button aria-label="{{it.aria}}" onPointerDown="{{it.down}}" onClick="{{it.click}}" style="position:absolute;left:{{it.x}}px;top:{{it.y}}px;width:170px;height:224px;border:0;background:transparent;padding:0;touch-action:none;cursor:grab">
+<img src="{{it.img}}" alt="" style="position:absolute;left:25px;top:30px;width:120px;height:120px">
+<span style="position:absolute;left:30px;top:162px;width:110px;box-sizing:border-box;padding:2px 0 4px;background:#ffd54a;border:3px solid #2c2019;border-radius:8px;font-size:22px;line-height:1.1;display:flex;flex-direction:column"><span>{{it.price}}</span><span style="font-size:14px">{{it.name}}</span></span>
+</button>
+</sc-for>
+
+<div aria-live="polite" style="position:absolute;left:800px;top:84px;width:450px;min-height:84px;box-sizing:border-box;padding:16px 22px;background:#fff;border-radius:22px;font-size:21px;line-height:1.35">{{say}}</div>
+<img src="/_blob/0b6cd69da19ea1d6d3280c913077a1d5" alt="Sam, the shop assistant" style="position:absolute;left:800px;top:204px;width:240px;height:260px">
+<div style="position:absolute;left:792px;top:450px;width:464px;height:150px;background:#b9773f;border-top:18px solid #7d4c26;box-sizing:border-box;border-radius:10px 10px 0 0"></div>
+<button aria-label="Pay at the till" onClick="{{toTill}}" style="position:absolute;left:1056px;top:282px;width:184px;height:186px;border:{{tillBorder}};border-radius:18px;background:{{tillBg}};padding:0">
+<span style="position:absolute;left:26px;top:12px;width:120px;height:44px;line-height:44px;background:#1f2b2e;color:#8ef0b0;border-radius:8px;font-size:24px">TILL</span>
+<span style="position:absolute;left:10px;top:66px;width:152px;height:100px;background:#56707a;border-radius:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px;box-sizing:border-box"><span style="background:#fff;border-radius:5px"></span><span style="background:#fff;border-radius:5px"></span><span style="background:#fff;border-radius:5px"></span><span style="background:#ffd54a;border-radius:5px"></span><span style="background:#fff;border-radius:5px"></span><span style="background:#fff;border-radius:5px"></span><span style="background:#fff;border-radius:5px"></span><span style="background:#c2412d;border-radius:5px"></span></span>
+</button>
+
+<div onPointerDown="{{basketDown}}" style="position:absolute;left:24px;top:604px;width:470px;height:184px;touch-action:none;cursor:grab;opacity:{{basketOpacity}}">
+<div style="position:absolute;left:60px;top:0;width:350px;height:70px;border:12px solid #5b3418;border-bottom:0;border-radius:120px 120px 0 0;box-sizing:border-box"></div>
+<div style="position:absolute;left:0;top:44px;width:470px;height:140px;box-sizing:border-box;background:#e6b566;border:6px solid #5b3418;border-radius:14px 14px 48px 48px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:4px 16px">
+<sc-for list="{{inBasket}}" as="b" hint-placeholder-count="0">
+<button aria-label="{{b.aria}}" onPointerDown="{{stop}}" onClick="{{b.remove}}" style="width:56px;height:56px;border:0;border-radius:12px;background:#fff6e2;padding:4px"><img src="{{b.img}}" alt="" style="width:48px;height:48px"></button>
+</sc-for>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{true}}"><span style="font-size:22px">Your basket. Drag things here</span></sc-if>
+</div>
+</div>
+<div style="position:absolute;left:518px;top:612px;width:458px;height:176px;box-sizing:border-box;padding:10px 16px;background:#fff;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:6px">
+<span style="font-family:'Baloo 2',sans-serif;font-size:21px;line-height:1.2">My shopping list</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;width:100%">
+<sc-for list="{{wanted}}" as="w" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px;border-radius:8px;background:{{w.bg}};font-size:16px">
+<img src="{{w.img}}" alt="" style="width:30px;height:30px">
+<span style="flex-grow:1">{{w.label}}</span>
+<span>{{w.progress}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{canPay}}" hint-placeholder-val="{{false}}">
+<button onClick="{{toTill}}" style="margin-top:auto;height:44px;padding:0 24px;border:0;border-radius:999px;background:#c2412d;color:#fff;font-size:17px">All found! Go to the till</button>
+</sc-if>
+</div>
+<div style="position:absolute;left:1000px;top:626px;width:256px;height:162px;box-sizing:border-box;background:#8e3f7a;border:6px solid #4d1f41;border-radius:30px 30px 44px 44px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center">
+<span style="position:absolute;top:-18px;left:100px;width:18px;height:18px;border-radius:50%;background:#ffd54a;border:3px solid #4d1f41"></span><span style="position:absolute;top:-18px;left:128px;width:18px;height:18px;border-radius:50%;background:#ffd54a;border:3px solid #4d1f41"></span>
+<span style="font-family:'Baloo 2',sans-serif;font-size:32px">My purse</span>
+<span style="font-size:16px">Open it at the till</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGuess}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;background:rgba(20,30,32,.7)">
+<div role="dialog" aria-label="How much will this basket cost?" style="position:absolute;left:40px;top:36px;width:1200px;height:728px;box-sizing:border-box;padding:24px 320px 24px 32px;background:#fff;border-radius:28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+<div style="position:absolute;right:24px;top:24px;bottom:24px;width:272px;box-sizing:border-box;padding:16px;background:#fff6c9;border-radius:18px;display:flex;flex-direction:column;gap:8px;text-align:left">
+<label for="notes" style="font-family:'Baloo 2',sans-serif;font-size:28px;line-height:1.2">My notes</label>
+<span style="font-size:15px;font-weight:600">Jot down your adding here.</span>
+<textarea id="notes" value="{{notes}}" onChange="{{setNotes}}" style="flex-grow:1;width:100%;box-sizing:border-box;padding:12px;resize:none;border:3px solid #8a6d1d;border-radius:12px;background:#fff;color:#2c2019;font-family:inherit;font-size:24px;font-weight:600;line-height:1.5;user-select:text"></textarea>
+</div>
+<h2 style="margin:0;font-family:'Baloo 2',sans-serif;font-size:36px;line-height:1.2">How much will this basket cost?</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="height:148px;box-sizing:border-box;border:3px solid #cfe3e6;border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;align-content:center;height:72px"><sc-for list="{{g.icons}}" as="ic" hint-placeholder-count="2"><img src="{{g.img}}" alt="" style="width:{{g.size}}px;height:{{g.size}}px"></sc-for></div>
+<span style="font-size:16px">{{g.label}}</span>
+<span style="font-size:24px;background:#ffd54a;border-radius:8px;padding:0 14px">{{g.cost}}</span>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{isGuessing}}" hint-placeholder-val="{{true}}">
+<div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px">
+<div style="display:flex;align-items:center;gap:12px;font-size:36px">
+<label for="gp">&#163;</label><input id="gp" inputmode="numeric" maxlength="2" value="{{gP}}" onChange="{{setGP}}" style="width:110px;height:68px;box-sizing:border-box;text-align:center;font-size:40px;font-weight:800;border:4px solid #0f6e66;border-radius:14px">
+<span>and</span><input id="gn" inputmode="numeric" maxlength="2" value="{{gN}}" onChange="{{setGN}}" style="width:110px;height:68px;box-sizing:border-box;text-align:center;font-size:40px;font-weight:800;border:4px solid #0f6e66;border-radius:14px"><label for="gn">p</label>
+<button onClick="{{submit}}" style="margin-left:16px;height:68px;padding:0 36px;border:0;border-radius:999px;background:#c2412d;color:#fff;font-size:26px">Check</button>
+</div>
+<div aria-live="polite" style="font-size:22px;min-height:30px">{{feedback}}</div>
+<div style="display:flex;gap:24px;align-items:center;font-size:17px">
+<span>Tries: {{tries}}</span>
+<button onClick="{{startHelp}}" style="height:44px;padding:0 20px;border:3px solid #0f6e66;border-radius:999px;background:#fff">Help me</button>
+<button onClick="{{backShop}}" style="height:44px;padding:0 20px;border:3px solid #0f6e66;border-radius:999px;background:#fff">Back to shop</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAsk}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:auto;width:100%;box-sizing:border-box;padding:20px;background:#e3f3f1;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<span style="font-size:20px">{{feedback}}</span>
+<span style="font-family:'Baloo 2',sans-serif;font-size:32px">Do you need help?</span>
+<div style="display:flex;gap:20px">
+<button onClick="{{startHelp}}" style="height:60px;padding:0 32px;border:0;border-radius:999px;background:#0f6e66;color:#fff;font-size:22px">Yes, help me</button>
+<button onClick="{{keepGoing}}" style="height:60px;padding:0 32px;border:3px solid #0f6e66;border-radius:999px;background:#fff;font-size:22px">No, I'll keep guessing</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isHelp}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:auto;width:100%;box-sizing:border-box;padding:16px;background:#e3f3f1;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:10px">
+<span style="font-size:20px">{{helpTitle}}</span>
+<div style="display:flex;align-items:center;gap:10px;font-size:32px">
+<span>{{helpSum}}</span>
+<label for="hp">&#163;</label><input id="hp" inputmode="numeric" maxlength="2" value="{{hP}}" onChange="{{setHP}}" style="width:84px;height:58px;box-sizing:border-box;text-align:center;font-size:32px;font-weight:800;border:4px solid #0f6e66;border-radius:12px">
+<input id="hn" aria-label="pence" inputmode="numeric" maxlength="2" value="{{hN}}" onChange="{{setHN}}" style="width:84px;height:58px;box-sizing:border-box;text-align:center;font-size:32px;font-weight:800;border:4px solid #0f6e66;border-radius:12px"><label for="hn">p</label>
+<button onClick="{{checkStep}}" style="margin-left:10px;height:58px;padding:0 28px;border:0;border-radius:999px;background:#c2412d;color:#fff;font-size:22px">Check</button>
+</div>
+<div aria-live="polite" style="font-size:19px;min-height:26px">{{helpMsg}}</div>
+<button onClick="{{keepGoing}}" style="height:44px;padding:0 20px;border:3px solid #0f6e66;border-radius:999px;background:#fff;font-size:16px">I'll guess on my own</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRight}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:12px">
+<span style="font-family:'Baloo 2',sans-serif;font-size:40px;color:#0f6e66">Yes! It costs {{totalText}}</span>
+<button onClick="{{goPay}}" style="height:68px;padding:0 44px;border:0;border-radius:999px;background:#c2412d;color:#fff;font-size:26px">Open my purse and pay</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPay}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;left:0;top:380px;width:1280px;height:420px;background:#fff;border-top:8px solid #0f6e66;box-sizing:border-box">
+<div style="position:absolute;left:24px;top:14px;font-family:'Baloo 2',sans-serif;font-size:30px">To pay: {{totalText}}</div>
+<div style="position:absolute;left:24px;top:66px;width:600px;height:264px;box-sizing:border-box;padding:14px;background:#e3f3f1;border:4px dashed #0f6e66;border-radius:20px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px">
+<sc-for list="{{tray}}" as="c" hint-placeholder-count="0">
+<button aria-label="{{c.aria}}" onClick="{{c.back}}" style="width:70px;height:70px;border:0;padding:0;background:transparent"><span style="display:flex;align-items:center;justify-content:center;width:70px;height:70px;background:{{c.bg}};border-radius:{{c.radius}};clip-path:{{c.clip}};font-size:20px">{{c.text}}</span></button>
+</sc-for>
+<sc-if value="{{trayEmpty}}" hint-placeholder-val="{{true}}"><span style="font-size:20px">Put your money here</span></sc-if>
+</div>
+<div style="position:absolute;left:24px;top:342px;display:flex;align-items:center;gap:16px">
+<button onClick="{{pay}}" style="height:56px;padding:0 44px;border:0;border-radius:999px;background:#c2412d;color:#fff;font-size:24px">Pay</button>
+<span aria-live="polite" style="font-size:19px;max-width:420px">{{payMsg}}</span>
+</div>
+<div style="position:absolute;left:656px;top:20px;width:600px;height:376px;box-sizing:border-box;background:#8e3f7a;border:6px solid #4d1f41;border-radius:36px;color:#fff;padding:14px 24px">
+<div style="font-family:'Baloo 2',sans-serif;font-size:28px;line-height:1.2">My purse</div>
+<div style="font-size:15px">Drag or tap coins. Tap a coin on the counter to take it back.</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px">
+<sc-for list="{{purse}}" as="c" hint-placeholder-count="6">
+<button aria-label="{{c.aria}}" onPointerDown="{{c.down}}" onClick="{{c.click}}" style="height:130px;border:0;border-radius:18px;background:#6d2b5c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:none;opacity:{{c.opacity}}"><span style="display:flex;align-items:center;justify-content:center;width:76px;height:76px;background:{{c.bg}};border-radius:{{c.radius}};clip-path:{{c.clip}};font-size:22px;color:#2c2019">{{c.text}}</span><span style="font-size:16px;color:#fff">{{c.left}} left</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;background:rgba(20,30,32,.7)">
+<div role="dialog" aria-label="All paid" style="position:absolute;left:340px;top:100px;width:600px;height:600px;background:#fff;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center">
+<img src="/_blob/0b6cd69da19ea1d6d3280c913077a1d5" alt="" style="width:200px;height:217px">
+<h2 style="margin:0;font-family:'Baloo 2',sans-serif;font-size:44px">Thank you!</h2>
+<span style="font-size:22px">You paid exactly {{totalText}}. Brilliant counting.</span>
+<button onClick="{{nextChallenge}}" style="height:62px;padding:0 40px;border:0;border-radius:999px;background:#c2412d;color:#fff;font-size:24px">Next challenge</button>
+<button onClick="{{playShop}}" style="height:48px;padding:0 28px;border:3px solid #0f6e66;border-radius:999px;background:#fff;font-size:18px">Change difficulty</button>
+<button onClick="{{home}}" style="height:48px;padding:0 28px;border:3px solid #0f6e66;border-radius:999px;background:#fff;font-size:18px">Choose another game</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{dragging}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;left:{{dragX}}px;top:{{dragY}}px;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;display:flex;align-items:center;justify-content:center;background:{{dragBg}};border-radius:50%;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.3)">
+<sc-if value="{{dragImgOn}}" hint-placeholder-val="{{false}}"><img src="{{dragImg}}" alt="" style="width:76px;height:76px"></sc-if><span>{{dragText}}</span>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["welcome","level","list","shop","guess","help","pay","done"],"default":"welcome"},"priceInPopup":{"editor":"enum","options":["set total","price each"],"default":"set total"},"showCoinTotal":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  state = {};
+  catalogue() {
+    return [
+      ['apple','Apple','apples','945318fce1cd0d0e1fa7587cf9158a3c'],
+      ['banana','Banana','bananas','3813849d00eba86e143066d84147a07a'],
+      ['bread','Bread','breads','3a577577259418f5fe07dad6f19ac192'],
+      ['milk','Milk','milks','b1f6aa9ae3a8640466ae55cd27f4fa31'],
+      ['cheese','Cheese','cheeses','d633cffea7e783bcb2c5d2a972ade67b'],
+      ['juice','Juice','juices','e2212cc0faa685f3dd2d195c5366224f'],
+      ['cookie','Cookie','cookies','363a98a9c96ca2b5731b9e823312dc47'],
+      ['carrot','Carrot','carrots','6c034776279a116407aa721347b04278']
+    ].map((a) => ({ id:a[0], name:a[1], many:a[2], img:'/_blob/' + a[3] }));
+  }
+  // kinds = how many different things are on the list, qty = the most of any one thing
+  levels() {
+    return {
+      easy:{ name:'Easy', prices:'10p or under', hint:'A short list', min:1, max:10, step:1, kinds:[2,3], qty:2,
+        purse:[[20,2],[10,4],[5,3],[2,4],[1,3]] },
+      medium:{ name:'Medium', prices:'20p or under', hint:'A few more things', min:2, max:20, step:1, kinds:[3,3], qty:3,
+        purse:[[50,3],[20,3],[10,4],[5,3],[2,4],[1,3]] },
+      hard:{ name:'Hard', prices:'Up to \u00a31 each', hint:'Bigger sums', min:10, max:100, step:5, kinds:[3,4], qty:3,
+        purse:[[200,3],[100,4],[50,3],[20,4],[10,4],[5,4]] }
+    };
+  }
+  challenge(level, round) {
+    const l = this.levels()[level];
+    const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const prices = {}, want = {};
+    const ids = this.catalogue().map((i) => i.id);
+    ids.forEach((id) => { prices[id] = rand(l.min / l.step, l.max / l.step) * l.step; });
+    for (let k = rand(l.kinds[0], l.kinds[1]); k > 0; k--) want[ids.splice(rand(0, ids.length - 1), 1)[0]] = rand(1, l.qty);
+    // Every list has at least one "more than one" item
+    const first = Object.keys(want)[0];
+    if (Object.values(want).every((n) => n === 1)) want[first] = 2;
+    return { level, round, prices, want };
+  }
+  // Fixed challenge used when a board or address jumps straight to a screen
+  sample() {
+    return { level:'medium', round:1, want:{ apple:3, bread:1, milk:2 },
+      prices:{ apple:5, banana:8, bread:20, milk:15, cheese:18, juice:12, cookie:7, carrot:4 } };
+  }
+  items() {
+    const prices = this.s.prices;
+    return this.catalogue().map((i) => ({ ...i, p:prices[i.id] }));
+  }
+  coins() { return this.levels()[this.s.level].purse; }
+  wanted() {
+    const s = this.s;
+    return this.catalogue().filter((i) => s.want[i.id]).map((i) => {
+      const n = s.want[i.id], got = s.cart.filter((x) => x === i.id).length;
+      return { ...i, n, got, label:n + ' ' + (n > 1 ? i.many : i.name.toLowerCase()) };
+    });
+  }
+  startChallenge(level, round) {
+    this.setState({ ...this.fresh('list'), ...this.challenge(level, round) });
+  }
+  money(n) { return n < 100 ? n + 'p' : '£' + (n / 100).toFixed(2); }
+  fresh(screen) {
+    return { screen, cart:[], gP:'', gN:'', tries:0, mode:'guess', notes:'', feedback:'', step:0, hP:'', hN:'', helpTries:0, helpMsg:'', paid:[], payMsg:'', drag:null,
+      say:'Hello! I’m Sam. Find everything on your list and drag it into your basket.' };
+  }
+  get s() {
+    const start = this.props.start ?? 'welcome';
+    const d = { ...this.fresh(start === 'help' ? 'guess' : start), ...this.sample() };
+    if (['guess','help','pay','done'].includes(start)) d.cart = ['apple','apple','apple','bread','milk','milk'];
+    if (start === 'help') d.mode = 'help';
+    return Object.assign(d, this.state);
+  }
+  item(id) { return this.items().find((i) => i.id === id); }
+  total(cart) { return cart.reduce((t, id) => t + this.item(id).p, 0); }
+  groups(cart) {
+    return this.items().map((i) => ({ ...i, n: cart.filter((x) => x === i.id).length })).filter((g) => g.n);
+  }
+  steps() {
+    const g = this.groups(this.s.cart);
+    const parts = g.length > 1 ? g.map((x) => ({ v:x.p * x.n, name:x.n > 1 ? x.many : x.name.toLowerCase() }))
+      : g.length ? Array.from({ length:g[0].n }, () => ({ v:g[0].p, name:'next ' + g[0].name.toLowerCase() })) : [];
+    let run = parts.length ? parts[0].v : 0;
+    return parts.slice(1).map((p) => { const st = { a:run, b:p.v, name:p.name }; run += p.v; return st; });
+  }
+  add(id) {
+    const s = this.s, it = this.item(id);
+    const n = s.want[id] || 0, got = s.cart.filter((x) => x === id).length;
+    if (!n) return this.setState({ say:it.name + ' is not on your list.' });
+    if (got >= n) return this.setState({ say:'You have enough ' + (n > 1 ? it.many : it.name.toLowerCase()) + ' already.' });
+    this.setState({ cart:[...s.cart, id], say:it.name + ' in the basket. That one is ' + this.money(it.p) + '.' });
+  }
+  putCoin(v) {
+    const s = this.s;
+    const max = this.coins().find((c) => c[0] === v)[1];
+    if (s.paid.filter((x) => x === v).length >= max) return;
+    this.setState({ paid:[...s.paid, v], payMsg:'' });
+  }
+  toTill() {
+    if (this.s.screen !== 'shop') return;
+    const missing = this.wanted().find((w) => w.got < w.n);
+    if (missing) return this.setState({ say:'Check your list. You still need more ' + missing.many + '.' });
+    this.setState({ ...this.fresh('guess'), notes:this.s.notes, cart:this.s.cart, say:'Let’s see. How much do you think that is?' });
+  }
+  point(e) {
+    const r = e.currentTarget.closest('[data-root]').getBoundingClientRect();
+    return { x:(e.clientX - r.left) * 1280 / r.width, y:(e.clientY - r.top) * 800 / r.height };
+  }
+  begin(e, kind, id) {
+    if (e.button > 0) return;
+    e.preventDefault();
+    const p = this.point(e);
+    this.setState({ drag:{ kind, id, x:p.x, y:p.y, sx:p.x, sy:p.y, moved:false } });
+  }
+  finish(d) {
+    this.setState({ drag:null });
+    if (d.kind === 'item' && (!d.moved || (d.x < 560 && d.y > 570))) this.add(d.id);
+    if (d.kind === 'coin' && (!d.moved || (d.x < 640 && d.y > 390))) this.putCoin(d.id);
+    if (d.kind === 'basket' && d.moved && d.x > 780 && d.y < 620) this.toTill();
+  }
+  coinLook(v) {
+    const seven = 'polygon(50% 0,89% 19%,99% 61%,72% 95%,28% 95%,1% 61%,11% 19%)';
+    return { text:v >= 100 ? '£' + v / 100 : v + 'p',
+      bg:v === 200 ? 'radial-gradient(circle,#d8dde0 52%,#e8bd45 54%)' : v === 100 ? '#e8bd45' : v < 5 ? '#d99262' : '#d8dde0',
+      radius:v === 50 || v === 20 ? '0' : '50%', clip:v === 50 || v === 20 ? seven : 'none' };
+  }
+  renderVals() {
+    const s = this.s, total = this.total(s.cart), d = s.drag;
+    const each = (this.props.priceInPopup ?? 'set total') === 'price each';
+    const num = (k) => (e) => this.setState({ [k]: e.target.value.replace(/\D/g, '') });
+    const value = (a, b) => Number(a || 0) * 100 + Number(b || 0);
+    const keyClick = (fn) => (e) => { if (e.detail === 0) fn(); };
+    const overTill = d && d.kind === 'basket' && d.x > 780 && d.y < 620;
+    const steps = this.steps(), st = steps[s.step];
+    const paidSum = s.paid.reduce((a, b) => a + b, 0);
+    const scene = !['welcome','level','list'].includes(s.screen);
+    const wanted = this.wanted();
+    return {
+      isWelcome:s.screen === 'welcome', isLevel:s.screen === 'level', isList:s.screen === 'list', isScene:scene, isGuess:s.screen === 'guess', isPay:s.screen === 'pay', isDone:s.screen === 'done',
+      isGuessing:s.mode === 'guess', isAsk:s.mode === 'ask', isHelp:s.mode === 'help', isRight:s.mode === 'right',
+      say:s.say, totalText:this.money(total),
+      playShop:() => this.setState(this.fresh('level')),
+      levels:Object.entries(this.levels()).map(([id, l]) => ({ ...l, pick:() => this.startChallenge(id, 1) })),
+      challengeName:this.levels()[s.level].name + ' \u00b7 Challenge ' + s.round,
+      wanted:wanted.map((w) => ({ ...w, progress:w.got === w.n ? '\u2713' : w.got + ' of ' + w.n, bg:w.got === w.n ? '#c9ecd9' : '#eef5f6' })),
+      goShopping:() => this.setState(this.fresh('shop')),
+      nextChallenge:() => this.startChallenge(s.level, s.round + 1),
+      home:() => this.setState(this.fresh('welcome')),
+      backShop:() => this.setState({ screen:'shop', say:'Take your time. Add or put back anything you like.' }),
+      toTill:() => this.toTill(),
+      shelf:this.items().map((it, i) => ({ ...it, price:this.money(it.p), x:36 + (i % 4) * 184, y:i < 4 ? 90 : 336,
+        aria:it.name + ', ' + this.money(it.p) + '. Add to basket', down:(e) => this.begin(e, 'item', it.id), click:keyClick(() => this.add(it.id)) })),
+      inBasket:s.cart.map((id, n) => ({ img:this.item(id).img, aria:'Put back ' + this.item(id).name,
+        remove:() => this.setState({ cart:this.s.cart.filter((_, k) => k !== n) }) })),
+      isEmpty:!s.cart.length, canPay:s.screen === 'shop' && wanted.every((w) => w.got === w.n),
+      stop:(e) => e.stopPropagation(),
+      basketDown:(e) => { if (this.s.screen === 'shop' && this.s.cart.length) this.begin(e, 'basket'); },
+      basketOpacity:d && d.kind === 'basket' && d.moved ? 0.45 : 1,
+      tillBorder:overTill ? '6px solid #ffd54a' : '6px solid #2c2019',
+      tillBg:overTill ? '#fff3c4' : '#8ea6ae',
+      groups:this.groups(s.cart).map((g) => ({ img:g.img, size:g.n > 8 ? 28 : g.n > 3 ? 34 : 48, icons:Array.from({ length:g.n }, (_, k) => k),
+        label:g.n + ' ' + (g.n > 1 ? g.many : g.name.toLowerCase()), cost:each ? this.money(g.p) + ' each' : this.money(g.p * g.n) })),
+      notes:s.notes, setNotes:(e) => this.setState({ notes:e.target.value }),
+      gP:s.gP, gN:s.gN, setGP:num('gP'), setGN:num('gN'), feedback:s.feedback, tries:s.tries,
+      submit:() => {
+        const c = this.s;
+        if (!c.gP && !c.gN) return this.setState({ feedback:'Type your guess in the boxes first.' });
+        const g = value(c.gP, c.gN);
+        if (g === total) return this.setState({ mode:'right', tries:c.tries + 1 });
+        const tries = c.tries + 1;
+        this.setState({ tries, mode:tries % 3 === 0 ? 'ask' : 'guess', gP:'', gN:'',
+          feedback:this.money(g) + (g > total ? ' is too much. Try a bit lower.' : ' is not enough. Try a bit higher.') });
+      },
+      keepGoing:() => this.setState({ mode:'guess' }),
+      startHelp:() => this.setState({ mode:'help', step:0, hP:'', hN:'', helpTries:0, helpMsg:'' }),
+      helpTitle:st ? 'Let’s add it together. Step ' + (s.step + 1) + ' of ' + steps.length + ': add the ' + st.name : 'There is only one thing. Look at its price and type it.',
+      helpSum:st ? this.money(st.a) + ' + ' + this.money(st.b) + ' =' : this.money(total) + ' =',
+      hP:s.hP, hN:s.hN, setHP:num('hP'), setHN:num('hN'), helpMsg:s.helpMsg,
+      checkStep:() => {
+        const c = this.s, want = st ? st.a + st.b : total;
+        if (value(c.hP, c.hN) === want) {
+          if (c.step + 1 >= steps.length) return this.setState({ mode:'right' });
+          return this.setState({ step:c.step + 1, hP:'', hN:'', helpTries:0, helpMsg:'Well done! Now the next one.' });
+        }
+        const pence = st ? (st.a % 100) + (st.b % 100) : 0;
+        this.setState({ helpTries:c.helpTries + 1, helpMsg:c.helpTries < 1 || !st ? 'Not quite. Have another go.'
+          : 'Pounds first: ' + Math.floor(st.a / 100) + ' + ' + Math.floor(st.b / 100) + '. Then pence: ' + (st.a % 100) + ' + ' + (st.b % 100) + (pence >= 100 ? '. 100p makes another pound!' : '.') });
+      },
+      goPay:() => this.setState({ screen:'pay', paid:[], payMsg:'', say:'That will be ' + this.money(total) + ', please.' }),
+      purse:this.coins().map((c) => {
+        const left = c[1] - s.paid.filter((x) => x === c[0]).length, look = this.coinLook(c[0]);
+        return { ...look, left, opacity:left ? 1 : 0.4, aria:'Take a ' + look.text + ' coin, ' + left + ' left',
+          down:(e) => { if (left) this.begin(e, 'coin', c[0]); }, click:keyClick(() => this.putCoin(c[0])) };
+      }),
+      tray:s.paid.map((v, n) => ({ ...this.coinLook(v), aria:'Take back ' + this.coinLook(v).text,
+        back:() => this.setState({ paid:this.s.paid.filter((_, k) => k !== n), payMsg:'' }) })),
+      trayEmpty:!s.paid.length,
+      payMsg:s.payMsg || ((this.props.showCoinTotal ?? false) ? 'On the counter: ' + this.money(paidSum) : 'Count your coins, then press Pay.'),
+      pay:() => {
+        if (paidSum === total) return this.setState({ screen:'done' });
+        this.setState({ payMsg:paidSum < total ? 'Not quite enough yet. Count again and add more.' : 'That is too much. Take some back.' });
+      },
+      move:(e) => {
+        const c = this.s.drag; if (!c) return;
+        const p = this.point(e);
+        this.setState({ drag:{ ...c, x:p.x, y:p.y, moved:c.moved || Math.hypot(p.x - c.sx, p.y - c.sy) > 8 } });
+      },
+      up:() => { const c = this.s.drag; if (c) this.finish(c); },
+      cancel:() => { if (this.s.drag) this.setState({ drag:null }); },
+      dragging:!!(d && d.moved), dragX:d ? d.x : 0, dragY:d ? d.y : 0,
+      dragImgOn:!!(d && d.kind !== 'coin'),
+      dragImg:d && d.kind === 'item' ? this.item(d.id).img : d && d.kind === 'basket' && s.cart.length ? this.item(s.cart[0]).img : '',
+      dragText:d && d.kind === 'coin' ? this.coinLook(d.id).text : '',
+      dragBg:d && d.kind === 'coin' ? '#e8bd45' : d && d.kind === 'basket' ? '#e6b566' : '#fff'
+    };
+  }
+}
+</script>
+</body>
+</html>
