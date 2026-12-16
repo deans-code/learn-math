@@ -4,6 +4,45 @@ Maths games for children, played in the browser on a landscape tablet or compute
 
 The first game is **Sam's Market**: follow a shopping list, work out the total and pay with coins.
 
+## How it is built
+
+Work happens in two stages, with Claude Code doing the legwork and a person reviewing at each step:
+**design and prototype** with Claude Design, then **plan and implement** with
+[OpenSpec](https://github.com/Fission-AI/OpenSpec).
+
+### 1. Design and prototype with Claude Design
+
+The aim is to settle how a game looks and plays while changes are still cheap.
+
+1. In Claude Code, ask for a design with Claude Design, describing the screens, the player and the rules.
+2. Claude draws it on a canvas as a clickable prototype.
+3. Play it, then ask for changes. For Sam's Market this added shopping-list challenges, difficulty levels and a notes panel.
+4. Save the screens and artwork in `designs/`, so they are versioned with the code. Open
+   `designs/index.html` in a browser to play them; see `designs/README.md`.
+
+The prototypes are throwaway-quality code. They show what to build, and are not shipped.
+
+### 2. Plan and implement with OpenSpec
+
+The aim is to agree what will be built, in writing, before building it.
+
+| Step | Ask Claude Code | Result |
+| --- | --- | --- |
+| Propose | `/openspec-propose` and a description | A folder in `openspec/changes/` with a proposal, specs, design and tasks |
+| Review | Read it and ask for changes | An agreed plan, committed before any code |
+| Apply | `/openspec-apply-change` | The tasks are implemented, tested and ticked off |
+| Archive | `/openspec-archive-change` | Once finished, the specs move to `openspec/specs/` as the record of what the app does |
+
+- **Specs** say what the app must do, as testable scenarios.
+- **Design** records technical choices and why they were made.
+- **Tasks** each say how to check they are done.
+
+State standing expectations when proposing. For this app: private by design, deployable to
+Cloudflare Pages from GitHub Actions, and built on modern, well-supported tools.
+
+Specs are the source of truth for behaviour. If implementation shows the plan is wrong, update
+the plan first. A new game follows the same two stages.
+
 ## Run it
 
 Needs Node 26 (see `.nvmrc`).
