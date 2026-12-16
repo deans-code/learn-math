@@ -1,0 +1,191 @@
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.stage ul { list-style: none; margin: 0; padding: 0; }
+.price-pill { font-size: 24px; background: #ffd54a; border-radius: 10px; padding: 0 14px; }
+
+/* Difficulty */
+.levels { padding-top: 110px; }
+.levels h1 { font-family: 'Baloo 2', sans-serif; font-size: 56px; line-height: 1.1; }
+.level-cards { display: flex; gap: 32px; margin-top: 64px; }
+.level-card {
+  width: 300px; height: 280px; border: 0; border-radius: 28px; background: #fff; padding: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; box-shadow: 0 10px 0 #0a4a45;
+}
+.level-name { font-family: 'Baloo 2', sans-serif; font-size: 48px; }
+.level-card .price-pill { padding: 4px 18px; }
+.level-hint { font-size: 19px; font-weight: 600; }
+.levels-back { margin-top: 64px; height: 52px; padding: 0 32px; font-size: 19px; }
+
+/* Shopping list screen */
+.list-screen { position: absolute; inset: 0; background: #0f6e66; }
+.list-assistant { position: absolute; left: 140px; top: 270px; width: 360px; height: 390px; }
+.list-paper {
+  position: absolute; left: 600px; top: 60px; width: 540px; height: 680px; box-sizing: border-box; padding: 28px 40px;
+  background: #fff; border-radius: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; box-shadow: 0 12px 0 #0a4a45;
+}
+.list-round { font-size: 19px; }
+.list-paper h1 { font-family: 'Baloo 2', sans-serif; font-size: 44px; line-height: 1.2; }
+.list-paper ul { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.list-paper li { display: flex; align-items: center; gap: 20px; height: 88px; border-bottom: 3px dashed #cfe3e6; font-size: 32px; }
+.list-paper li img { width: 72px; height: 72px; }
+.list-go { margin-top: auto; height: 68px; padding: 0 52px; font-size: 26px; }
+
+/* The shop */
+.floor { position: absolute; left: 0; top: 600px; width: 1280px; height: 200px; background: #8a5a36; }
+.shop-header { position: absolute; left: 24px; top: 14px; display: flex; align-items: center; gap: 20px; }
+.shop-header button { height: 48px; padding: 0 24px; font-size: 18px; }
+.shop-header h1 { font-family: 'Baloo 2', sans-serif; font-size: 34px; }
+.speech {
+  position: absolute; left: 800px; top: 84px; width: 450px; min-height: 84px; box-sizing: border-box; margin: 0;
+  padding: 16px 22px; background: #fff; border-radius: 22px; font-size: 21px; line-height: 1.35;
+}
+.shelf { position: absolute; left: 24px; width: 744px; height: 18px; background: #b9773f; border-bottom: 8px solid #7d4c26; border-radius: 4px; }
+.shelf-top { top: 314px; }
+.shelf-bottom { top: 560px; }
+.product { position: absolute; width: 170px; height: 224px; border: 0; background: transparent; padding: 0; touch-action: none; cursor: grab; }
+.product img { position: absolute; left: 25px; top: 30px; width: 120px; height: 120px; }
+.price-tag {
+  position: absolute; left: 30px; top: 162px; width: 110px; box-sizing: border-box; padding: 2px 0 4px; background: #ffd54a;
+  border: 3px solid #2c2019; border-radius: 8px; font-size: 22px; line-height: 1.1; display: flex; flex-direction: column;
+}
+.price-name { font-size: 14px; }
+.assistant { position: absolute; left: 800px; top: 204px; width: 240px; height: 260px; }
+.counter { position: absolute; left: 792px; top: 450px; width: 464px; height: 150px; box-sizing: border-box; background: #b9773f; border-top: 18px solid #7d4c26; border-radius: 10px 10px 0 0; }
+.till { position: absolute; left: 1056px; top: 282px; width: 184px; height: 186px; border: 6px solid #2c2019; border-radius: 18px; background: #8ea6ae; padding: 0; }
+.till-over { border-color: #ffd54a; background: #fff3c4; }
+.till-screen { position: absolute; left: 26px; top: 12px; width: 120px; height: 44px; line-height: 44px; background: #1f2b2e; color: #8ef0b0; border-radius: 8px; font-size: 24px; }
+.till-keys {
+  position: absolute; left: 10px; top: 66px; width: 152px; height: 100px; box-sizing: border-box; padding: 14px;
+  background: #56707a; border-radius: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+}
+.till-keys span { background: #fff; border-radius: 5px; }
+.till-keys span:nth-child(4) { background: #ffd54a; }
+.till-keys span:nth-child(8) { background: #c2412d; }
+
+.basket { position: absolute; left: 24px; top: 604px; width: 470px; height: 184px; touch-action: none; cursor: grab; }
+.basket-lifted { opacity: 0.45; }
+.basket-handle { position: absolute; left: 60px; top: 0; width: 350px; height: 70px; box-sizing: border-box; border: 12px solid #5b3418; border-bottom: 0; border-radius: 120px 120px 0 0; }
+.basket-body {
+  position: absolute; left: 0; top: 44px; width: 470px; height: 140px; box-sizing: border-box; background: #e6b566;
+  border: 6px solid #5b3418; border-radius: 14px 14px 48px 48px; display: flex; flex-wrap: wrap; align-content: center;
+  justify-content: center; gap: 2px; padding: 4px 16px;
+}
+.basket-item { width: 56px; height: 56px; border: 0; border-radius: 12px; background: #fff6e2; padding: 4px; }
+.basket-item img { width: 48px; height: 48px; }
+.basket-empty { font-size: 22px; }
+
+.my-list {
+  position: absolute; left: 518px; top: 612px; width: 458px; height: 176px; box-sizing: border-box; padding: 10px 16px;
+  background: #fff; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.my-list h2 { font-family: 'Baloo 2', sans-serif; font-size: 21px; line-height: 1.2; }
+.stage .my-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; width: 100%; }
+.my-list li { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border-radius: 8px; background: #eef5f6; font-size: 16px; }
+.my-list li.found { background: #c9ecd9; }
+.my-list li img { width: 30px; height: 30px; }
+.my-list-label { flex-grow: 1; }
+.my-list-go { margin-top: auto; height: 44px; padding: 0 24px; font-size: 17px; }
+
+.purse-closed {
+  position: absolute; left: 1000px; top: 626px; width: 256px; height: 162px; box-sizing: border-box; background: #8e3f7a;
+  border: 6px solid #4d1f41; border-radius: 30px 30px 44px 44px; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.clasp { position: absolute; top: -18px; width: 18px; height: 18px; border-radius: 50%; background: #ffd54a; border: 3px solid #4d1f41; }
+.clasp-left { left: 100px; }
+.clasp-right { left: 128px; }
+.purse-title { font-family: 'Baloo 2', sans-serif; font-size: 32px; }
+.purse-hint { font-size: 16px; }
+
+/* Guessing */
+.shade { position: absolute; inset: 0; background: rgba(20, 30, 32, 0.7); }
+.guess {
+  position: absolute; left: 40px; top: 36px; width: 1200px; height: 728px; box-sizing: border-box; padding: 24px 320px 24px 32px;
+  background: #fff; border-radius: 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+}
+.guess h2 { font-family: 'Baloo 2', sans-serif; font-size: 36px; line-height: 1.2; }
+.stage .groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.groups li { height: 148px; box-sizing: border-box; border: 3px solid #cfe3e6; border-radius: 16px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.group-art { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; height: 72px; }
+.group-art .large { width: 48px; height: 48px; }
+.group-art .medium { width: 34px; height: 34px; }
+.group-art .small { width: 28px; height: 28px; }
+.group-label { font-size: 16px; }
+
+.guess-panel { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.amount { display: flex; align-items: center; gap: 10px; font-size: 32px; }
+.amount input { width: 84px; height: 58px; box-sizing: border-box; text-align: center; font-size: 32px; font-weight: 800; border: 4px solid #0f6e66; border-radius: 12px; }
+.amount .check { margin-left: 10px; height: 58px; padding: 0 28px; font-size: 22px; }
+.amount-large { gap: 12px; font-size: 36px; }
+.amount-large input { width: 110px; height: 68px; font-size: 40px; border-radius: 14px; }
+.amount-large .check { margin-left: 16px; height: 68px; padding: 0 36px; font-size: 26px; }
+.feedback { font-size: 22px; min-height: 30px; }
+.guess-more { display: flex; gap: 24px; align-items: center; font-size: 17px; }
+.guess-more button { height: 44px; padding: 0 20px; font-size: 13px; }
+.help .outline { height: 44px; padding: 0 20px; font-size: 16px; }
+.tinted { margin-top: auto; width: 100%; box-sizing: border-box; background: #e3f3f1; border-radius: 20px; display: flex; flex-direction: column; align-items: center; }
+.ask { padding: 20px; gap: 12px; }
+.ask-feedback { font-size: 20px; }
+.ask-title { font-family: 'Baloo 2', sans-serif; font-size: 32px; }
+.ask-buttons { display: flex; gap: 20px; }
+.ask-buttons button { height: 60px; padding: 0 32px; font-size: 22px; }
+.yes { border: 0; border-radius: 999px; background: #0f6e66; color: #fff; }
+.ask-buttons .yes { color: #fff; }
+.help { padding: 16px; gap: 10px; }
+.help-title { font-size: 20px; }
+.help-message { font-size: 19px; min-height: 26px; }
+.right { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: 12px; }
+.right p { font-family: 'Baloo 2', sans-serif; font-size: 40px; color: #0f6e66; }
+.right button { height: 68px; padding: 0 44px; font-size: 26px; }
+.primary { color: #fff; }
+button.primary { color: #fff; }
+
+.notes { position: absolute; right: 24px; top: 24px; bottom: 24px; width: 272px; box-sizing: border-box; padding: 16px; background: #fff6c9; border-radius: 18px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.notes label { font-family: 'Baloo 2', sans-serif; font-size: 28px; line-height: 1.2; }
+.notes span { font-size: 15px; font-weight: 600; }
+.notes textarea {
+  flex-grow: 1; width: 100%; box-sizing: border-box; padding: 12px; resize: none; border: 3px solid #8a6d1d; border-radius: 12px;
+  background: #fff; font-size: 24px; font-weight: 600; line-height: 1.5; -webkit-user-select: text; user-select: text;
+}
+
+/* Paying */
+.pay { position: absolute; left: 0; top: 380px; width: 1280px; height: 420px; box-sizing: border-box; background: #fff; border-top: 8px solid #0f6e66; }
+.to-pay { position: absolute; left: 24px; top: 14px; font-family: 'Baloo 2', sans-serif; font-size: 30px; }
+.tray {
+  position: absolute; left: 24px; top: 66px; width: 600px; height: 264px; box-sizing: border-box; padding: 14px; background: #e3f3f1;
+  border: 4px dashed #0f6e66; border-radius: 20px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px;
+}
+.tray button { width: 70px; height: 70px; border: 0; padding: 0; background: transparent; }
+.tray .coin { width: 70px; height: 70px; font-size: 20px; }
+.tray-empty { font-size: 20px; }
+.pay-row { position: absolute; left: 24px; top: 342px; display: flex; align-items: center; gap: 16px; font-size: 19px; }
+.pay-row button { height: 56px; padding: 0 44px; font-size: 24px; }
+.purse-open { position: absolute; left: 656px; top: 20px; width: 600px; height: 376px; box-sizing: border-box; background: #8e3f7a; border: 6px solid #4d1f41; border-radius: 36px; color: #fff; padding: 14px 24px; }
+.purse-open h2 { font-family: 'Baloo 2', sans-serif; font-size: 28px; line-height: 1.2; }
+.purse-open p { font-size: 15px; }
+.coins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.coins button { height: 130px; border: 0; border-radius: 18px; background: #6d2b5c; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; touch-action: none; }
+.coins button[aria-disabled='true'] { opacity: 0.4; }
+.coins-left { font-size: 16px; }
+
+.coin { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 50%; font-size: 22px; color: #2c2019; }
+.coin-silver { background: #d8dde0; }
+.coin-gold { background: #e8bd45; }
+.coin-copper { background: #d99262; }
+.coin-two { background: radial-gradient(circle, #d8dde0 52%, #e8bd45 54%); }
+.coin-seven { border-radius: 0; clip-path: polygon(50% 0, 89% 19%, 99% 61%, 72% 95%, 28% 95%, 1% 61%, 11% 19%); }
+
+/* Finished */
+.done { position: absolute; left: 340px; top: 100px; width: 600px; height: 600px; background: #fff; border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.done img { width: 200px; height: 217px; }
+.done h2 { font-family: 'Baloo 2', sans-serif; font-size: 44px; }
+.done p { font-size: 22px; }
+.done button { height: 48px; padding: 0 28px; font-size: 18px; }
+.done .done-next { height: 62px; padding: 0 40px; font-size: 24px; }
+
+/* What follows the finger */
+.ghost {
+  position: absolute; z-index: 1; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; display: flex;
+  align-items: center; justify-content: center; border-radius: 50%; font-size: 22px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.ghost img { width: 76px; height: 76px; }
+.ghost-item { background: #fff; }
+.ghost-basket { background: #e6b566; }
